@@ -43,7 +43,7 @@ A staff member reads your draft and sends it from the Airbnb app, so write only 
 const props = () => PropertiesService.getScriptProperties();
 
 function setup() {
-  GmailApp.getUserLabelByName(LABEL) || GmailApp.createUserLabel(LABEL);
+  GmailApp.getUserLabelByName(LABEL) || GmailApp.createLabel(LABEL);
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('relay').timeBased().everyMinutes(1).create();
   ScriptApp.newTrigger('heartbeat').timeBased().everyHours(1).create();
